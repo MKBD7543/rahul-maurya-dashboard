@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RAHUL MAURYA - FUDDI KI DUKAN</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1320; --accent:#ff7a00; --muted:#98a0b3;
+    }
+    body{margin:0;font-family:Inter,Segoe UI,system-ui,Arial;background:linear-gradient(180deg,#071028 0%, #071a2b 100%);color:#e6eef8}
+    header{background:linear-gradient(90deg,var(--accent),#ffb16b);padding:18px;text-align:center;border-bottom-left-radius:12px;border-bottom-right-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+    header h1{margin:0;font-size:22px;letter-spacing:0.6px}
+    .wrap{max-width:1100px;margin:20px auto;padding:18px;display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .left{display:flex;flex-direction:column;gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .kpis{display:flex;gap:12px;flex-wrap:wrap}
+    .kpi{flex:1;min-width:150px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));text-align:center}
+    .kpi h3{margin:6px 0;font-size:20px;color:#fff}
+    .kpi p{margin:0;color:var(--accent);font-weight:700;font-size:18px}
+    .imgwrap{display:flex;gap:12px;align-items:flex-start}
+    .imgwrap img{max-width:100%;border-radius:10px;border:3px solid rgba(255,255,255,0.03)}
+    .types{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+    .type{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:10px;min-width:120px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .type button{background:var(--accent);border:none;padding:6px 8px;border-radius:8px;color:#051223;cursor:pointer;font-weight:700}
+    .right{display:flex;flex-direction:column;gap:12px}
+    .sold-list{max-height:220px;overflow:auto;padding-right:6px}
+    .sold-item{display:flex;justify-content:space-between;padding:8px;border-bottom:1px dashed rgba(255,255,255,0.03);align-items:center}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    footer{text-align:center;padding:12px;color:var(--muted);font-size:13px;margin-top:18px}
+    @media(max-width:980px){.wrap{grid-template-columns:1fr;padding:12px}.right{order:2}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RAHUL MAURYA — <small style="font-style:italic">FUDDI KI DUKAN</small></h1>
+  </header>
+
+  <div class="wrap">
+    <div class="left">
+      <div class="card kpis">
+        <div class="kpi">
+          <small style="color:var(--muted)">Aaj ki Sales</small>
+          <h3 id="total-sold">3</h3>
+          <p id="total-earn">₹ 5,500</p>
+        </div>
+        <div class="kpi">
+          <small style="color:var(--muted)">Aaj ka Munafa (approx)</small>
+          <h3 id="profit">₹ 2,200</h3>
+          <small style="color:var(--muted)">(editable)</small>
+        </div>
+        <div class="kpi">
+          <small style="color:var(--muted)">Stock Bacha</small>
+          <h3 id="stock">120</h3>
+          <p style="color:#bfe9ff">Items</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Types of Fuddi (image below)</h3>
+        <div class="imgwrap">
+          <!-- PLACE YOUR PHOTO HERE AS fuddi_types.jpg -->
+          <img src="fuddi_types.jpg" alt="Types of fuddi (handdrawn)" style="max-height:240px;object-fit:contain">
+        </div>
+        <div class="types" id="types-container" style="margin-top:12px">
+          <!-- types will be inserted by JS -->
+        </div>
+        <p style="margin-top:10px;color:var(--muted);font-size:13px">Tip: Click price button to add sale of that type.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Recent Sold (Aaj)</h3>
+        <div class="sold-list" id="sold-list">
+          <!-- sold items -->
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+          <button id="reset" style="background:#222;color:#fff;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer">Reset Today</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Available Types & Prices</h3>
+        <div id="types-list">
+          <!-- JS fills -->
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Quick Controls</h3>
+        <div class="controls">
+          <button id="add-custom" style="background:var(--accent);border:none;padding:10px;border-radius:10px;cursor:pointer;color:#051223;font-weight:700">Add Custom Sale</button>
+          <button id="download-report" style="background:#0b2233;border:1px solid rgba(255,255,255,.04);padding:10px;border-radius:10px;color:#bfe9ff;cursor:pointer">Download Report</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Notes</h3>
+        <p style="color:var(--muted);font-size:14px;margin:0">Image taken from your hand-drawn sheet. Put the same file named <code>fuddi_types.jpg</code> in repo root so it shows here.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>© 2025 Rahul Maurya — Fuddi Ki Dukan</footer>
+
+<script>
+(function(){
+  // types (from your photo) with prices (adjust if needed)
+  const types = [
+    {name:'Type A', price:5000},
+    {name:'Type B', price:4000},
+    {name:'Type C', price:3000},
+    {name:'Type D', price:1500},
+    {name:'Type E', price:300},
+    {name:'Type F', price:100}
+  ];
+
+  // load saved or default (you said: 3 sold and earning 5500)
+  let state = JSON.parse(localStorage.getItem('fuddi_state') || '{}');
+  if(!state.totalSold){ state = { totalSold:3, totalEarn:5500, soldList:[
+    {time:new Date().toLocaleTimeString(), label:'Initial sale', price:2000},
+    {time:new Date().toLocaleTimeString(), label:'Initial sale', price:2000},
+    {time:new Date().toLocaleTimeString(), label:'Initial sale', price:1500}
+  ]}; }
+
+  const elSold = document.getElementById('total-sold');
+  const elEarn = document.getElementById('total-earn');
+  const elProfit = document.getElementById('profit');
+  const soldListEl = document.getElementById('sold-list');
+  const typesList = document.getElementById('types-list');
+  const typesContainer = document.getElementById('types-container');
+
+  function renderTypes(){
+    typesList.innerHTML = '';
+    typesContainer.innerHTML = '';
+    types.forEach((t, idx) => {
+      const row = document.createElement('div');
+      row.className = 'type';
+      row.innerHTML = `<div>${t.name}<small style="display:block;color:${'#bfe9ff'}">₹ ${t.price}</small></div>
+        <div><button data-idx="${idx}">+ ₹${t.price}</button></div>`;
+      typesList.appendChild(row);
+
+      // smaller pill
+      const pill = document.createElement('div');
+      pill.className = 'type';
+      pill.style.minWidth='110px';
+      pill.innerHTML = `<div style="font-size:14px">${t.name}</div><div style="font-weight:700;color:var(--accent)">₹ ${t.price}</div>`;
+      typesContainer.appendChild(pill);
+    });
+  }
+
+  function renderState(){
+    elSold.textContent = state.totalSold;
+    elEarn.textContent = '₹ ' + state.totalEarn.toLocaleString();
+    // example profit calc: 40% of earn (editable later)
+    elProfit.textContent = '₹ ' + Math.round(state.totalEarn * 0.4).toLocaleString();
+    soldListEl.innerHTML = '';
+    state.soldList.slice().reverse().forEach((s,i) => {
+      const it = document.createElement('div');
+      it.className = 'sold-item';
+      it.innerHTML = `<div><strong>${s.label}</strong><div style="color:var(--muted);font-size:12px">${s.time}</div></div>
+        <div style="font-weight:700;color:var(--accent)">₹ ${s.price}</div>`;
+      soldListEl.appendChild(it);
+    });
+    localStorage.setItem('fuddi_state', JSON.stringify(state));
+  }
+
+  // add event listeners for price buttons
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.tagName === 'BUTTON' && e.target.dataset && e.target.dataset.idx !== undefined){
+      const idx = parseInt(e.target.dataset.idx);
+      const t = types[idx];
+      state.totalSold = (state.totalSold||0) + 1;
+      state.totalEarn = (state.totalEarn||0) + t.price;
+      state.soldList = state.soldList || [];
+      state.soldList.push({time:new Date().toLocaleTimeString(), label:t.name, price:t.price});
+      renderState();
+    }
+  });
+
+  // custom add
+  document.getElementById('add-custom').addEventListener('click', function(){
+    const priceRaw = prompt('Custom sale price (number) ₹','500');
+    const label = prompt('Label/name for this sale','Custom Fuddi');
+    const price = Number(priceRaw || 0);
+    if(price>0){
+      state.totalSold = (state.totalSold||0) + 1;
+      state.totalEarn = (state.totalEarn||0) + price;
+      state.soldList = state.soldList || [];
+      state.soldList.push({time:new Date().toLocaleTimeString(), label:label || 'Custom', price});
+      renderState();
+    }
+  });
+
+  // reset today
+  document.getElementById('reset').addEventListener('click', function(){
+    if(confirm('Reset today\'s sales?')){
+      state = { totalSold:0, totalEarn:0, soldList:[] };
+      renderState();
+    }
+  });
+
+  // download simple report
+  document.getElementById('download-report').addEventListener('click', function(){
+    const csv = [
+      ['Time','Label','Price'],
+      ... (state.soldList || []).map(s=>[s.time,s.label,s.price])
+    ].map(r => r.map(v=>`"${v}"`).join(',')).join('\\n');
+    const blob = new Blob([csv],{type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'fuddi-sales-today.csv'; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // init
+  renderTypes();
+  renderState();
+
+})();
+</script>
+</body>
+</html>
